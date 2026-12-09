@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tôle Froissée — Jeu de course à télécharger</title>
+<meta name="description" content="Tôle Froissée : un jeu de course arcade en 3D sur les routes de France. Éjecte tes rivaux, évite la circulation, débloque 8 voitures sur 20 circuits. Gratuit sur Android et PC.">
+<meta property="og:title" content="Tôle Froissée">
+<meta property="og:description" content="Course arcade en 3D sur les routes de France 🏁 — éjecte tes rivaux, 20 circuits, 8 voitures. Gratuit.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://michael21230.github.io/tole-froissee/img/explosion.jpg">
+<link rel="icon" href="img/icone.png">
+<style>
+  :root{--orange:#ff7a1a;--gold:#ffcd46;--bg:#120a06}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+       background:radial-gradient(1000px 560px at 50% -12%,#3a2210 0%,var(--bg) 62%) fixed,var(--bg);
+       color:#f4eee6;line-height:1.6;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:40px 22px 70px}
+  header{text-align:center;margin-bottom:30px}
+  .badge{width:104px;height:104px;border-radius:26px;margin:0 auto 18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  h1{font-size:2.5em;margin:.1em 0;line-height:1.05;font-style:italic;font-weight:900;letter-spacing:.5px}
+  h1 .a{color:#ffe0a0} h1 .b{color:var(--orange)}
+  .tag{color:#d9c8b4;margin:.7em auto 0;font-size:1.05em;max-width:36ch}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0}
+  .shots img{width:100%;display:block;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)}
+  .shots img.big{grid-column:1 / span 2;border-radius:16px}
+  .feat{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0}
+  .feat span{background:rgba(255,122,26,.12);color:#ffb070;border:1px solid rgba(255,122,26,.3);border-radius:999px;padding:7px 15px;font-size:.9em}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:16px;padding:19px 22px;margin:14px 0;font-size:1.14em;transition:transform .08s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-main{background:linear-gradient(135deg,#ff9a2a,#ff5a10);color:#2a0d00;box-shadow:0 8px 24px rgba(255,110,30,.35)}
+  .btn-main small{display:block;font-weight:600;font-size:.72em;opacity:.85;margin-top:3px}
+  .pc{display:flex;gap:12px;margin:14px 0 0}
+  .pc a{flex:1;text-align:center;text-decoration:none;color:#eadccb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:14px;font-size:.96em}
+  .note{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px 20px;margin:30px 0;font-size:.93em;color:#d6cabb}
+  .note b{color:#fff}
+  .note p{margin:.3em 0 .8em}
+  .qr{text-align:center;margin:46px 0 10px;padding-top:34px;border-top:1px solid rgba(255,255,255,.08)}
+  .qr h2,.contact h2{font-size:1.15em;margin:0 0 6px;color:#fff}
+  .qr p,.contact p{color:#cbb9a5;font-size:.92em;margin:0 auto 20px;max-width:34ch}
+  .qrbox{display:inline-block;background:#fff;padding:18px;border-radius:20px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+  .qrbox img{display:block;width:230px;height:230px;image-rendering:pixelated}
+  .don{margin:44px 0 0;padding:26px 22px;border:1px solid rgba(255,205,70,.32);background:linear-gradient(150deg,rgba(255,205,70,.10),rgba(255,205,70,.02));border-radius:18px;text-align:center}
+  .don h2{margin:0 0 6px;font-size:1.18em;color:var(--gold)}
+  .don p{color:#e2d8c8;font-size:.95em;margin:0 auto 18px;max-width:36ch}
+  .don a{display:inline-block;text-decoration:none;font-weight:800;background:linear-gradient(135deg,#ffd24a,#ffb020);color:#3a2600;padding:15px 30px;border-radius:13px;font-size:1.08em;box-shadow:0 8px 22px rgba(255,180,40,.3)}
+  .contact{margin:46px 0 10px;padding-top:34px;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+  .contact form{display:flex;flex-direction:column;gap:12px;max-width:430px;margin:0 auto}
+  .contact input,.contact textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;color:#fff;font-size:1em;font-family:inherit;width:100%}
+  .contact input::placeholder,.contact textarea::placeholder{color:#a8988a}
+  .contact textarea{resize:vertical;min-height:110px}
+  .contact button{background:linear-gradient(135deg,#ff9a2a,#ff6a1a);color:#2a0d00;font-weight:800;border:0;border-radius:13px;padding:16px;font-size:1.06em;cursor:pointer}
+  .cmsg{min-height:1.3em;font-size:.94em;margin-top:2px}
+  .cmsg.ok{color:#8fe36b} .cmsg.err{color:#ff9a7a}
+  footer{text-align:center;margin-top:40px;color:#a8988a;font-size:.86em}
+  footer a{color:#a8988a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="badge" src="img/icone.png" alt="">
+    <h1><span class="a">TÔLE</span><br><span class="b">FROISSÉE</span></h1>
+    <p class="tag">Courses à tombeau ouvert sur les routes de France : double la circulation, éjecte tes rivaux dans le décor… et fais tout sauter !</p>
+  </header>
+
+  <div class="shots">
+    <img class="big" src="img/explosion.jpg" alt="Explosion qui pulvérise trois rivaux dans un village">
+    <img src="img/course.jpg" alt="Course dans un village de Bourgogne">
+    <img src="img/alpes.jpg" alt="Les Alpes">
+    <img src="img/bretagne.jpg" alt="Route bordée de platanes">
+    <img src="img/garage.jpg" alt="Le garage : choix de la voiture">
+  </div>
+
+  <div class="feat"><span>20 circuits</span><span>4 régions de France</span><span>8 voitures à débloquer</span><span>Explosions</span><span>Gratuit</span></div>
+
+  <a class="btn btn-main" href="https://drive.usercontent.google.com/download?id=1CZzkq-TAlRphtOr63J1_VuX9WgXCVpGJ&amp;export=download&amp;confirm=t">
+    📥 Télécharger sur Android
+    <small>fichier .apk · gratuit</small>
+  </a>
+
+  <div class="pc">
+    <a href="https://drive.google.com/file/d/1lt77dpJvKkTcKHTVw-C2MZd0mI1wf4zL/view">💻 Windows</a>
+    <a href="https://drive.google.com/file/d/1nIiNEpERShklPrjzEGYo0nGweBbOHzPg/view">🐧 Linux</a>
+  </div>
+
+  <div class="note">
+    <p><b>Installation Android :</b> ouvre le fichier téléchargé, puis autorise « installer des applis de cette source ». Si un avertissement « appli inconnue » apparaît, choisis <b>Installer quand même</b> : c'est normal pour un jeu hors Play Store.</p>
+    <p><b>Sur téléphone :</b> incline le téléphone pour tourner, touche à droite pour le boost, à gauche pour freiner. Juste après un crash, appuie sur le boost pour <b>exploser</b> et emporter les rivaux avec toi.</p>
+    <p><b>Sur PC :</b> flèches ou Q / D pour tourner, Espace pour le boost, ↓ pour freiner, Échap pour la pause, F11 pour le plein écran. Une manette fonctionne aussi.</p>
+    (Pas de version iPhone. Le jeu prévient tout seul quand une mise à jour est disponible.)
+  </div>
+
+  <section class="don">
+    <h2>💛 Soutenir le jeu</h2>
+    <p>Le jeu est et restera gratuit. Si tu veux m'encourager à continuer (et m'offrir un café ☕), un petit don fait vraiment plaisir. Merci !</p>
+    <a href="https://www.paypal.me/michaelguichot" target="_blank" rel="noopener">💛 Faire un don</a>
+  </section>
+
+  <section class="qr">
+    <h2>📲 Partage le jeu</h2>
+    <p>Scanne ce code, ou montre-le à un ami, pour ouvrir cette page sur son téléphone.</p>
+    <div class="qrbox"><img src="qr.png" alt="QR code vers la page du jeu Tôle Froissée"></div>
+  </section>
+
+  <section class="contact">
+    <h2>✉️ Contacter le développeur</h2>
+    <p>Un bug, une idée, ou juste un petit mot ? Écris-moi, je lis tout.</p>
+    <form id="cform">
+      <input type="hidden" name="_subject" value="Nouveau message — page du jeu Tôle Froissée">
+      <input type="email" name="email" placeholder="Ton e-mail (pour que je te réponde)" required>
+      <textarea name="message" placeholder="Ton message…" required></textarea>
+      <button type="submit">Envoyer</button>
+      <div class="cmsg" id="cmsg" role="status"></div>
+    </form>
+  </section>
+
+  <footer>
+    Jeu créé par Michael Guichot · <a href="confidentialite.html">Confidentialité</a>
+  </footer>
+</div>
+<script>
+  // Formulaire de contact : envoi en arrière-plan via Formspree.
+  // L'adresse du développeur n'est PAS dans la page (réglée côté Formspree).
+  (function () {
+    var f = document.getElementById('cform'), m = document.getElementById('cmsg');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!f.message.value.trim()) { m.textContent = "Écris un petit message d'abord."; m.className = 'cmsg err'; return; }
+      m.textContent = "Envoi…"; m.className = 'cmsg';
+      fetch('https://formspree.io/f/xpprzyjk', {
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f)
+      }).then(function (r) {
+        if (r.ok) { f.reset(); m.textContent = "Merci ! Ton message est bien parti. 👍"; m.className = 'cmsg ok'; return; }
+        return r.json().then(function (d) {
+          var e = (d && d.errors && d.errors.length) ? d.errors.map(function (x) { return x.message; }).join(', ') : "Oups, l'envoi a échoué. Réessaie plus tard.";
+          m.textContent = e; m.className = 'cmsg err';
+        });
+      }).catch(function () { m.textContent = "Pas de connexion. Réessaie."; m.className = 'cmsg err'; });
+    });
+  })();
+</script>
+</body>
+</html>
